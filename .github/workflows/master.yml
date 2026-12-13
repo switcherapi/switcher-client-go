@@ -16,10 +16,10 @@ jobs:
       with:
         fetch-depth: 0
 
-    - name: Set up Go 1.27.2
+    - name: Set up Go 1.27.5
       uses: actions/setup-go@v7
       with:
-        go-version: '1.27.2'
+        go-version: '1.27.5'
 
     - name: Build
       run: go build -v ./...
@@ -27,7 +27,7 @@ jobs:
     - name: Lint
       uses: golangci/golangci-lint-action@v9
       with:
-        version: v2.15.0
+        version: v2.16.0
 
     - name: Format
       run: |
@@ -41,14 +41,14 @@ jobs:
       run: go test -p 1 -v ./... -coverprofile="coverage.out"
 
     - name: SonarCloud Scan
-      uses: sonarsource/sonarqube-scan-action@v8.3.0
+      uses: sonarsource/sonarqube-scan-action@v8.5.1
       env:
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       if: env.SONAR_TOKEN != ''
 
-    - name: Vulnerability Check v1.9.0
+    - name: Vulnerability Check v1.11.0
       run: |
-        go install golang.org/x/vuln/cmd/govulncheck@e672cbe8fbc8c76e28fcb6db0efd9ce354e0dac5
+        go install golang.org/x/vuln/cmd/govulncheck@039e9e7ff8de846d324f0c5d818718b35cb10194
         govulncheck ./...
 
   build-test:
@@ -57,7 +57,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
-        go-version: ['1.25.10', '1.26.6', '1.27.2']
+        go-version: ['1.25.10', '1.26.6', '1.27.5']
 
     steps:
     - name: Git checkout
